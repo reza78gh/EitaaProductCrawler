@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis
+    container_name: myredis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  channel_discovery:
+    build: .
+    container_name: channel-discovery
+    command: python ChannelDiscovery.py
+    depends_on:
+      - redis
+    restart: always
+
+  channel_validation:
+    build: .
+    container_name: channel-validation
+    command: python ChannelValidationAndCrawl.py
+    depends_on:
+      - redis
+    restart: always
+
+  content_separation:
+    build: .
+    container_name: content-separation
+    command: python ContentSeparation.py
+    depends_on:
+      - redis
+    restart: always
