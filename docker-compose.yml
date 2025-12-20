@@ -10,6 +10,8 @@ services:
 
   channel_discovery:
     build: .
+    stdin_open: true
+    tty: true
     container_name: channel-discovery
     command: python ChannelDiscovery.py
     depends_on:
